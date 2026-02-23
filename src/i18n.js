@@ -54,17 +54,52 @@ const resources = {
       },
       technology: {
         title: 'Tecnología Central',
-        subtitle: 'Arquitectura de Machine Learning y gestión de riesgo adaptativa.',
-        modelTitle: 'Motor Predictivo: XGBoost',
+        subtitle: 'Arquitectura MLOps, IA Cuantitativa y Ejecución Híbrida.',
+        mlopsTitle: '1. Pipeline MLOps de 6 Fases',
+        mlopsDesc: 'Orquestación automatizada desde la ingesta de datos hasta el despliegue del modelo.',
+        step1: 'Paso 1: Ingesta de Datos (yfinance + Caché)',
+        step2: 'Paso 2: Feature Engineering (Generación de Tensores)',
+        step3: 'Paso 3: Optimización Adaptativa (Optuna)',
+        step4: 'Paso 4: Walk-Forward Analysis (WFA)',
+        step5: 'Paso 5: Optimización TSL (Trailing Stop Loss)',
+        step6: 'Paso 6: Entrenamiento Final (XGBoost)',
+        quantTitle: '2. Cerebro Cuantitativo',
+        modelTitle: 'Clasificación Ternaria (XGBoost)',
         modelDesc:
-          'Utilizamos Gradient Boosting extremo para analizar múltiples dimensiones de datos del mercado. El modelo detecta patrones no lineales en indicadores técnicos que escapan al análisis humano tradicional.',
-        optunaTitle: 'Optimización Adaptativa (Optuna)',
+          'A diferencia de bots binarios, nuestra IA predice Compra, Venta o Hold, evitando operar en mercados sin tendencia (choppy markets).',
+        lossTitle: 'Asymmetric Focal Loss (Penalización 2.0x)',
+        lossDesc:
+          'Programada para temer a las pérdidas. Aplicamos una penalización del 2.0x a los falsos positivos (compras equivocadas) para proteger el capital.',
+        rfeTitle: 'Recursive Feature Elimination (RFE)',
+        rfeDesc:
+          'Calculamos una matriz exacta de 40 características técnicas, pero utilizamos un estimador \'Random Forest\' (Bosque Aleatorio) integrado en nuestro algoritmo RFE para purgar el ruido y aislar estrictamente las 20 señales de mayor correlación predictiva.',
+        wfaTitle: 'Walk-Forward Analysis (WFA)',
+        wfaDesc:
+          'Evaluación mediante simulación en ventanas temporales secuenciales. Garantiza cero Look-Ahead Bias y métricas estrictamente realistas.',
+        optunaTitle: 'Asignación Computacional Dinámica',
         optunaDesc:
-          'No todos los activos son iguales. Nuestro pipeline asigna poder computacional dinámicamente. Activos complejos como RNDR reciben 100 iteraciones de red neuronal, mientras que activos de alta velocidad reciben 50, maximizando la eficiencia.',
-        riskTitle: 'Guardián de Riesgo Dinámico',
-        riskDesc:
-          'Un subsistema independiente monitorea la volatilidad macro. Si el mercado entra en pánico (VIX alto o caídas abruptas), el Guardián reduce automáticamente la exposición de la flota o fuerza cierres preventivos.',
+          'Los activos complejos como RNDR reciben 100 iteraciones de red neuronal, mientras que activos rápidos reciben 50. Eficiencia máxima.',
+        tslTitle: 'TSL Dinámico & Auto Break-Even',
+        tslDesc:
+          'Protección matemática. Break-Even automático al +1% cuando el ROI supera el 5%. Nunca dejamos que una ganancia se convierta en pérdida.',
+        hybridTitle: '3. Motor de Ejecución Híbrido',
+        hybridDesc:
+          'Sincronización perfecta de mercados. El sistema opera Crypto 24/7, pero detecta automáticamente el horario de Wall Street (9:30-16:00 ET) antes de lanzar órdenes de Acciones Tradicionales.',
+        hybridFriction:
+          'Fricción Realista: Simulaciones penalizadas con 0,1% de comisión por trade para garantizar viabilidad en el mundo real.',
         codeTitle: 'Ejemplo de Asignación Lógica (Core)',
+        impactModel:
+          'Impacto: Saber cuándo NO operar es nuestra mayor ventaja. Protege la liquidez en mercados indecisos.',
+        impactLoss:
+          'Impacto: Preservación del capital. Preferimos omitir una operación dudosa que arriesgar dinero.',
+        impactRfe:
+          'Impacto: Eliminación del \'Overfitting\'. Validamos matemáticamente cada indicador antes de usarlo.',
+        impactWfa:
+          'Impacto: Transparencia. Resultados matemáticamente realistas, sin ilusiones de sobreajuste.',
+        impactOptuna:
+          'Impacto: Escalabilidad eficiente. Usamos el poder de la nube solo donde realmente importa.',
+        impactTsl:
+          'Impacto: Operaciones Risk-Free. Si el mercado nos da la razón, bloqueamos el capital al instante.',
       },
       documentation: {
         title: 'Documentación del Sistema',
@@ -136,17 +171,52 @@ const resources = {
       },
       technology: {
         title: 'Core Technology',
-        subtitle: 'Machine Learning architecture and adaptive risk management.',
-        modelTitle: 'Predictive Engine: XGBoost',
+        subtitle: 'MLOps Architecture, Quantitative AI, and Hybrid Execution.',
+        mlopsTitle: '1. 6-Phase MLOps Pipeline',
+        mlopsDesc: 'Automated orchestration from data ingestion to model deployment.',
+        step1: 'Step 1: Data Ingestion (yfinance + Cache)',
+        step2: 'Step 2: Feature Engineering (Tensor Generation)',
+        step3: 'Step 3: Adaptive Optimization (Optuna)',
+        step4: 'Step 4: Walk-Forward Analysis (WFA)',
+        step5: 'Step 5: TSL Optimization (Trailing Stop Loss)',
+        step6: 'Step 6: Final Training (XGBoost)',
+        quantTitle: '2. Quantitative Brain',
+        modelTitle: 'Ternary Classification (XGBoost)',
         modelDesc:
-          'We use extreme Gradient Boosting to analyze multiple dimensions of market data. The model detects non-linear patterns in technical indicators that escape traditional human analysis.',
-        optunaTitle: 'Adaptive Optimization (Optuna)',
+          'Unlike binary bots, our AI predicts Buy, Sell, or Hold, avoiding trades in choppy, trendless markets.',
+        lossTitle: 'Asymmetric Focal Loss (2.0x Penalty)',
+        lossDesc:
+          'Programmed to fear losses. We apply a 2.0x penalty to false positives (wrong buys) to protect capital.',
+        rfeTitle: 'Recursive Feature Elimination (RFE)',
+        rfeDesc:
+          'We calculate an exact matrix of 40 technical features, but utilize a \'Random Forest\' estimator embedded in our RFE algorithm to purge noise and strictly isolate the 20 signals with the highest predictive correlation.',
+        wfaTitle: 'Walk-Forward Analysis (WFA)',
+        wfaDesc:
+          'Evaluation via simulation in sequential time windows. Ensures zero Look-Ahead Bias and strictly realistic metrics.',
+        optunaTitle: 'Dynamic Computational Allocation',
         optunaDesc:
-          'Not all assets are created equal. Our pipeline allocates computational power dynamically. Complex assets like RNDR receive 100 neural network iterations, while high-velocity assets receive 50, maximizing efficiency.',
-        riskTitle: 'Dynamic Risk Guardian',
-        riskDesc:
-          'An independent subsystem monitors macro volatility. If the market panics (high VIX or flash crashes), the Guardian automatically reduces fleet exposure or forces preventive closures.',
+          'Complex assets like RNDR receive 100 neural iterations, while fast assets receive 50. Maximum efficiency.',
+        tslTitle: 'Dynamic TSL & Auto Break-Even',
+        tslDesc:
+          'Mathematical protection. Automatic Break-Even at +1% when ROI exceeds 5%. We never let a gain turn into a loss.',
+        hybridTitle: '3. Hybrid Execution Engine',
+        hybridDesc:
+          'Perfect market synchronization. The system runs Crypto 24/7 but automatically detects Wall Street hours (9:30-16:00 ET) before launching Traditional Equity orders.',
+        hybridFriction:
+          'Realistic Friction: Simulations are penalized with a 0.1% fee per trade to ensure real-world viability.',
         codeTitle: 'Logic Allocation Example (Core)',
+        impactModel:
+          'Impact: Knowing when NOT to trade is our edge. Protects liquidity in choppy markets.',
+        impactLoss:
+          'Impact: Capital preservation. We prefer missing a doubtful trade over risking money.',
+        impactRfe:
+          'Impact: Overfitting elimination. We mathematically validate every indicator before using it.',
+        impactWfa:
+          'Impact: Transparency. Mathematically realistic results, no over-optimized illusions.',
+        impactOptuna:
+          'Impact: Efficient scalability. We spend cloud compute power only where it matters.',
+        impactTsl:
+          'Impact: Risk-Free trades. If the market proves us right, we lock in capital instantly.',
       },
       documentation: {
         title: 'System Documentation',
