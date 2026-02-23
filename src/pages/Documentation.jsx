@@ -1,11 +1,49 @@
 import { useTranslation } from 'react-i18next'
-import { LineChart, ArrowRight, Rocket } from 'lucide-react'
+import {
+  TrendingUp,
+  Zap,
+  Wind,
+  BarChart2,
+  ShieldAlert,
+  Award,
+  Shield,
+  Crosshair,
+  Server,
+  Globe,
+  Monitor,
+  Database,
+  MessageCircle,
+  BrainCircuit,
+  Lock,
+  AlertOctagon,
+} from 'lucide-react'
+
+const dataCategories = [
+  { key: 'catTrend', icon: TrendingUp, iconColor: 'text-cyan-400' },
+  { key: 'catMomentum', icon: Zap, iconColor: 'text-amber-400' },
+  { key: 'catVol', icon: Wind, iconColor: 'text-rose-400' },
+  { key: 'catVolume', icon: BarChart2, iconColor: 'text-emerald-400' },
+]
+
+const tierCards = [
+  { key: 'tier1', icon: Award, iconColor: 'text-amber-400' },
+  { key: 'tier2', icon: Shield, iconColor: 'text-slate-400' },
+  { key: 'tier3', icon: Crosshair, iconColor: 'text-orange-400' },
+]
+
+const archNodes = [
+  { key: 'archAws', icon: Server, iconColor: 'text-slate-300' },
+  { key: 'archBroker', icon: Globe, iconColor: 'text-slate-300' },
+  { key: 'archReact', icon: Monitor, iconColor: 'text-slate-300' },
+  { key: 'archCache', icon: Database, iconColor: 'text-cyan-400' },
+  { key: 'archTelegram', icon: MessageCircle, iconColor: 'text-blue-400' },
+]
 
 function Documentation() {
   const { t } = useTranslation()
 
   return (
-    <div className="flex flex-col space-y-10">
+    <div className="flex flex-col space-y-16">
       {/* Header */}
       <header className="flex flex-col gap-2">
         <h1 className="font-mono text-3xl font-semibold tracking-tight text-slate-200 sm:text-4xl">
@@ -16,68 +54,168 @@ function Documentation() {
         </p>
       </header>
 
-      {/* Sección 1: Indicadores Técnicos */}
-      <section className="border-t border-slate-800 pt-8">
-        <h2 className="mb-3 font-mono text-lg font-medium text-slate-200">
-          {t('documentation.secIndicators')}
-        </h2>
-        <p className="mb-4 text-sm leading-relaxed text-slate-400">
-          {t('documentation.indDesc')}
-        </p>
-        <ul className="flex flex-col gap-3">
-          {['indList1', 'indList2', 'indList3'].map((key) => (
-            <li
-              key={key}
-              className="flex items-start gap-3 text-sm text-slate-400"
-            >
-              <span className="mt-0.5 shrink-0 text-cyan-400">
-                <LineChart className="h-4 w-4" />
-              </span>
-              <span className="leading-relaxed">{t(`documentation.${key}`)}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      {/* Sección 2: Arquitectura del Sistema */}
-      <section className="border-t border-slate-800 pt-8">
-        <h2 className="mb-3 font-mono text-lg font-medium text-slate-200">
-          {t('documentation.secArch')}
-        </h2>
-        <p className="mb-5 text-sm leading-relaxed text-slate-400">
-          {t('documentation.archDesc')}
-        </p>
-        <div className="flex flex-col items-stretch gap-4 sm:flex-row sm:items-center">
-          <div className="flex-1 rounded-lg border border-slate-700 bg-slate-800/40 p-4">
-            <p className="font-mono text-sm leading-relaxed text-slate-300">
-              {t('documentation.archAWS')}
-            </p>
-          </div>
-          <span className="shrink-0 text-slate-500 sm:px-2">
-            <ArrowRight className="h-5 w-5" aria-hidden />
-          </span>
-          <div className="flex-1 rounded-lg border border-slate-700 bg-slate-800/40 p-4">
-            <p className="font-mono text-sm leading-relaxed text-slate-300">
-              {t('documentation.archFront')}
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Sección 3: Hoja de Ruta */}
-      <section className="border-t border-slate-800 border-l-4 border-l-cyan-400 bg-slate-800/30 pl-5 pt-8 md:pl-6">
-        <div className="mb-3 flex items-center gap-2">
-          <Rocket className="h-5 w-5 text-cyan-400" aria-hidden />
-          <h2 className="font-mono text-lg font-medium text-slate-200">
-            {t('documentation.secRoadmap')}
+      {/* Sección 1: Tensor de Datos */}
+      <section className="flex flex-col gap-6">
+        <div>
+          <h2 className="mb-2 font-mono text-lg font-medium text-slate-200">
+            {t('documentation.sec1Title')}
           </h2>
+          <p className="text-sm text-slate-400">
+            {t('documentation.sec1Desc')}
+          </p>
         </div>
-        <p className="text-sm leading-relaxed text-slate-400">
-          {t('documentation.roadmapDesc')}
-        </p>
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          {dataCategories.map(({ key, icon: Icon, iconColor }) => (
+            <div
+              key={key}
+              className="flex items-start gap-3 rounded-lg border border-slate-800 bg-slate-800/40 p-4"
+            >
+              <span
+                className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-slate-700/50 ${iconColor}`}
+              >
+                <Icon className="h-5 w-5" />
+              </span>
+              <p className="font-mono text-sm text-slate-300">
+                {t(`documentation.${key}`)}
+              </p>
+            </div>
+          ))}
+        </div>
+        <div className="border-l-4 border-rose-500 bg-rose-500/10 p-4">
+          <div className="mb-2 flex items-center gap-2">
+            <ShieldAlert className="h-5 w-5 text-rose-400" aria-hidden />
+            <span className="font-mono text-sm font-semibold text-rose-200">
+              {t('documentation.adxGate')}
+            </span>
+          </div>
+          <p className="text-sm leading-relaxed text-slate-300">
+            {t('documentation.adxDesc')}
+          </p>
+        </div>
+      </section>
+
+      {/* Sección 2: Gestión de Capital */}
+      <section className="flex flex-col gap-6">
+        <div>
+          <h2 className="mb-2 font-mono text-lg font-medium text-slate-200">
+            {t('documentation.sec2Title')}
+          </h2>
+          <p className="text-sm text-slate-400">
+            {t('documentation.sec2Desc')}
+          </p>
+        </div>
+        <div className="flex flex-col gap-3">
+          {tierCards.map(({ key, icon: Icon, iconColor }) => (
+            <div
+              key={key}
+              className="flex items-center gap-4 rounded-lg border border-slate-800 bg-slate-800/40 px-4 py-3"
+            >
+              <span
+                className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-slate-700/50 ${iconColor}`}
+              >
+                <Icon className="h-5 w-5" />
+              </span>
+              <p className="font-mono text-sm text-slate-300">
+                {t(`documentation.${key}`)}
+              </p>
+            </div>
+          ))}
+        </div>
+        <div className="rounded-lg border border-emerald-500/30 bg-slate-800/50 p-4">
+          <h3 className="mb-2 font-mono text-sm font-semibold text-emerald-400">
+            {t('documentation.smartScale')}
+          </h3>
+          <p className="text-sm leading-relaxed text-slate-400">
+            {t('documentation.scaleDesc')}
+          </p>
+        </div>
+      </section>
+
+      {/* Sección 3: Arquitectura y Telemetría */}
+      <section className="flex flex-col gap-6">
+        <div>
+          <h2 className="mb-2 font-mono text-lg font-medium text-slate-200">
+            {t('documentation.sec3Title')}
+          </h2>
+          <p className="text-sm text-slate-400">
+            {t('documentation.sec3Desc')}
+          </p>
+        </div>
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {archNodes.map(({ key, icon: Icon, iconColor }) => (
+            <div
+              key={key}
+              className="rounded-lg border border-slate-800 bg-slate-800/40 p-4 transition-colors hover:border-slate-700"
+            >
+              <div className="mb-3 flex items-center gap-2">
+                <span
+                  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-slate-700/50 ${iconColor}`}
+                >
+                  <Icon className="h-4 w-4" />
+                </span>
+              </div>
+              <p className="font-mono text-sm leading-relaxed text-slate-300">
+                {t(`documentation.${key}`)}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Sección 4: Seguridad y Gestión de Crisis */}
+      <section className="border-t border-slate-800 pt-16">
+        <div className="mb-6">
+          <h2 className="mb-2 font-mono text-lg font-medium text-slate-200">
+            {t('documentation.sec4Title')}
+          </h2>
+          <p className="text-sm text-slate-400">
+            {t('documentation.sec4Desc')}
+          </p>
+        </div>
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+          <div className="rounded-lg border border-slate-800 bg-slate-800/40 p-4 transition-colors hover:border-slate-700">
+            <div className="mb-3 flex items-center gap-2">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-slate-700/50 text-purple-400">
+                <BrainCircuit className="h-5 w-5" />
+              </span>
+              <h3 className="font-mono text-sm font-semibold text-slate-200">
+                {t('documentation.secHybrid')}
+              </h3>
+            </div>
+            <p className="text-sm leading-relaxed text-slate-400">
+              {t('documentation.secHybridDesc')}
+            </p>
+          </div>
+          <div className="rounded-lg border border-slate-800 bg-slate-800/40 p-4 transition-colors hover:border-slate-700">
+            <div className="mb-3 flex items-center gap-2">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-slate-700/50 text-emerald-400">
+                <Lock className="h-5 w-5" />
+              </span>
+              <h3 className="font-mono text-sm font-semibold text-slate-200">
+                {t('documentation.secNonCustodial')}
+              </h3>
+            </div>
+            <p className="text-sm leading-relaxed text-slate-400">
+              {t('documentation.secNonCustodialDesc')}
+            </p>
+          </div>
+          <div className="rounded-lg border border-rose-500/30 bg-rose-500/5 p-4 transition-colors hover:border-rose-500/50">
+            <div className="mb-3 flex items-center gap-2">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-slate-700/50 text-rose-500">
+                <AlertOctagon className="h-5 w-5" />
+              </span>
+              <h3 className="font-mono text-sm font-semibold text-slate-200">
+                {t('documentation.secCircuit')}
+              </h3>
+            </div>
+            <p className="text-sm leading-relaxed text-slate-400">
+              {t('documentation.secCircuitDesc')}
+            </p>
+          </div>
+        </div>
       </section>
     </div>
   )
 }
 
-export default Documentation
+export default Documentation 
