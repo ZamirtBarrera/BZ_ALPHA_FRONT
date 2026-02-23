@@ -52,6 +52,20 @@ const resources = {
         colPnl: 'Rendimiento (PnL)',
         statusClosed: 'Cerrada',
       },
+      technology: {
+        title: 'Tecnología Central',
+        subtitle: 'Arquitectura de Machine Learning y gestión de riesgo adaptativa.',
+        modelTitle: 'Motor Predictivo: XGBoost',
+        modelDesc:
+          'Utilizamos Gradient Boosting extremo para analizar múltiples dimensiones de datos del mercado. El modelo detecta patrones no lineales en indicadores técnicos que escapan al análisis humano tradicional.',
+        optunaTitle: 'Optimización Adaptativa (Optuna)',
+        optunaDesc:
+          'No todos los activos son iguales. Nuestro pipeline asigna poder computacional dinámicamente. Activos complejos como RNDR reciben 100 iteraciones de red neuronal, mientras que activos de alta velocidad reciben 50, maximizando la eficiencia.',
+        riskTitle: 'Guardián de Riesgo Dinámico',
+        riskDesc:
+          'Un subsistema independiente monitorea la volatilidad macro. Si el mercado entra en pánico (VIX alto o caídas abruptas), el Guardián reduce automáticamente la exposición de la flota o fuerza cierres preventivos.',
+        codeTitle: 'Ejemplo de Asignación Lógica (Core)',
+      },
     },
   },
   en: {
@@ -103,6 +117,20 @@ const resources = {
         colExit: 'Exit',
         colPnl: 'Return (PnL)',
         statusClosed: 'Closed',
+      },
+      technology: {
+        title: 'Core Technology',
+        subtitle: 'Machine Learning architecture and adaptive risk management.',
+        modelTitle: 'Predictive Engine: XGBoost',
+        modelDesc:
+          'We use extreme Gradient Boosting to analyze multiple dimensions of market data. The model detects non-linear patterns in technical indicators that escape traditional human analysis.',
+        optunaTitle: 'Adaptive Optimization (Optuna)',
+        optunaDesc:
+          'Not all assets are created equal. Our pipeline allocates computational power dynamically. Complex assets like RNDR receive 100 neural network iterations, while high-velocity assets receive 50, maximizing efficiency.',
+        riskTitle: 'Dynamic Risk Guardian',
+        riskDesc:
+          'An independent subsystem monitors macro volatility. If the market panics (high VIX or flash crashes), the Guardian automatically reduces fleet exposure or forces preventive closures.',
+        codeTitle: 'Logic Allocation Example (Core)',
       },
     },
   },
