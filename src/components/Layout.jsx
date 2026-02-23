@@ -8,6 +8,7 @@ const navLinks = [
   { to: '/history', key: 'history' },
   { to: '/technology', key: 'technology' },
   { to: '/documentation', key: 'documentation' },
+  { to: '/performance', key: 'performance' },
 ]
 
 function NavLinkStyle({ isActive }) {

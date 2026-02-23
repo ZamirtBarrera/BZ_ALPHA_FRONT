@@ -9,6 +9,7 @@ const resources = {
         history: 'Historial',
         technology: 'Tecnología',
         documentation: 'Documentación',
+        performance: 'Rendimiento',
         changeLanguage: 'Cambiar Idioma',
       },
       pages: {
@@ -16,6 +17,7 @@ const resources = {
         history: 'Historial',
         technology: 'Tecnología',
         documentation: 'Documentación',
+        performance: 'Rendimiento',
       },
       dashboard: {
         heroText:
@@ -142,6 +144,24 @@ const resources = {
         secCircuitDesc:
           'Ante eventos de cisne negro o Flash Crashes que superen el umbral de drawdown diario máximo, el sistema detiene todas las compras y liquida posiciones en riesgo automáticamente.',
       },
+      portfolio: {
+        title: 'Rendimiento del Portafolio',
+        subtitle: 'Resultados del Smoke Test y distribución del Tiered System.',
+        tierTitle: 'Asignación de Capital (Tiered System)',
+        tier1: '60% Elite (Alta Convicción): FTM, RNDR, BNB, SOL, MATIC',
+        tier2: '30% Strong (Blue Chips): DOGE, NVDA, TSLA, BTC',
+        tier3: '10% Speculative (Alto Riesgo): MARA, AVAX, NEAR, MSTR',
+        tableTitle: 'Leaderboard de Modelos (Backtest v2.0)',
+        thAsset: 'Activo',
+        thReturn: 'Retorno (ROI)',
+        thPf: 'Profit Factor',
+        thWr: 'Win Rate',
+        thDd: 'Max Drawdown',
+        thTier: 'Tier',
+        riskTitle: 'Transparencia de Riesgo',
+        riskDesc:
+          'Las métricas incluyen un 0,1% de comisión por trade. El Max Drawdown representa la caída máxima histórica, un factor crucial para el dimensionamiento de posiciones (Smart Scale).',
+      },
     },
   },
   en: {
@@ -151,6 +171,7 @@ const resources = {
         history: 'History',
         technology: 'Technology',
         documentation: 'Documentation',
+        performance: 'Performance',
         changeLanguage: 'Change Language',
       },
       pages: {
@@ -158,6 +179,7 @@ const resources = {
         history: 'History',
         technology: 'Technology',
         documentation: 'Documentation',
+        performance: 'Performance',
       },
       dashboard: {
         heroText:
@@ -283,6 +305,24 @@ const resources = {
         secCircuit: 'Circuit Breakers (Kill Switch)',
         secCircuitDesc:
           'In the event of black swans or Flash Crashes exceeding the maximum daily drawdown threshold, the system halts all buying and automatically liquidates at-risk positions.',
+      },
+      portfolio: {
+        title: 'Portfolio Performance',
+        subtitle: 'Smoke Test results and Tiered System allocation.',
+        tierTitle: 'Capital Allocation (Tiered System)',
+        tier1: '60% Elite (High Conviction): FTM, RNDR, BNB, SOL, MATIC',
+        tier2: '30% Strong (Blue Chips): DOGE, NVDA, TSLA, BTC',
+        tier3: '10% Speculative (High Risk): MARA, AVAX, NEAR, MSTR',
+        tableTitle: 'Models Leaderboard (Backtest v2.0)',
+        thAsset: 'Asset',
+        thReturn: 'Return (ROI)',
+        thPf: 'Profit Factor',
+        thWr: 'Win Rate',
+        thDd: 'Max Drawdown',
+        thTier: 'Tier',
+        riskTitle: 'Risk Transparency',
+        riskDesc:
+          'Metrics include a 0.1% fee per trade. Max Drawdown represents the maximum historical drawdown, a key factor for position sizing (Smart Scale).',
       },
     },
   },
