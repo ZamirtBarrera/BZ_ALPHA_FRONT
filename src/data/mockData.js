@@ -33,6 +33,18 @@ export const eliteAssets = [
   },
 ]
 
+/** Historial de operaciones simuladas del bot */
+export const tradeHistory = [
+  { id: 'TRD-001', asset: 'FTM-USD', type: 'LONG', entryDate: '2026-02-15', exitDate: '2026-02-21', pnlPercentage: 719.2, status: 'CLOSED' },
+  { id: 'TRD-002', asset: 'RNDR-USD', type: 'LONG', entryDate: '2026-02-16', exitDate: '2026-02-21', pnlPercentage: 166.4, status: 'CLOSED' },
+  { id: 'TRD-003', asset: 'MARA', type: 'SHORT', entryDate: '2026-02-17', exitDate: '2026-02-20', pnlPercentage: 45.1, status: 'CLOSED' },
+  { id: 'TRD-004', asset: 'ETH-USD', type: 'LONG', entryDate: '2026-02-18', exitDate: '2026-02-21', pnlPercentage: 12.5, status: 'CLOSED' },
+  { id: 'TRD-005', asset: 'RNDR-USD', type: 'SHORT', entryDate: '2026-02-18', exitDate: '2026-02-19', pnlPercentage: -3.2, status: 'CLOSED' },
+  { id: 'TRD-006', asset: 'FTM-USD', type: 'LONG', entryDate: '2026-02-19', exitDate: '2026-02-21', pnlPercentage: 28.7, status: 'CLOSED' },
+  { id: 'TRD-007', asset: 'MARA', type: 'LONG', entryDate: '2026-02-20', exitDate: '2026-02-21', pnlPercentage: -1.8, status: 'CLOSED' },
+  { id: 'TRD-008', asset: 'ETH-USD', type: 'SHORT', entryDate: '2026-02-19', exitDate: '2026-02-21', pnlPercentage: 8.4, status: 'CLOSED' },
+]
+
 /** Mensajes del system log (terminal) */
 export const systemLogMessages = [
   "Optimizing RNDR... Done",
