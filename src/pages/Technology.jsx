@@ -32,7 +32,7 @@ const quantCards = [
   {
     key: 'loss',
     icon: Scale,
-    iconColor: 'text-rose-400',
+    iconColor: 'text-rose-300',
     titleKey: 'technology.lossTitle',
     descKey: 'technology.lossDesc',
     impactKey: 'technology.impactLoss',
@@ -48,7 +48,7 @@ const quantCards = [
   {
     key: 'wfa',
     icon: FastForward,
-    iconColor: 'text-emerald-400',
+    iconColor: 'text-emerald-300',
     titleKey: 'technology.wfaTitle',
     descKey: 'technology.wfaDesc',
     impactKey: 'technology.impactWfa',
@@ -56,7 +56,7 @@ const quantCards = [
   {
     key: 'optuna',
     icon: Cpu,
-    iconColor: 'text-emerald-400',
+    iconColor: 'text-emerald-300',
     titleKey: 'technology.optunaTitle',
     descKey: 'technology.optunaDesc',
     impactKey: 'technology.impactOptuna',
@@ -64,7 +64,7 @@ const quantCards = [
   {
     key: 'tsl',
     icon: ShieldCheck,
-    iconColor: 'text-amber-400',
+    iconColor: 'text-amber-200',
     titleKey: 'technology.tslTitle',
     descKey: 'technology.tslDesc',
     impactKey: 'technology.impactTsl',
@@ -105,7 +105,7 @@ function Technology() {
               className="relative flex items-start gap-4 pb-8 last:pb-0"
             >
               <span
-                className="absolute left-0 flex h-4 w-4 -translate-x-[calc(1.5rem+3px)] shrink-0 rounded-full border-2 border-cyan-400 bg-slate-800"
+                className="absolute left-0 flex h-4 w-4 -translate-x-[calc(1.5rem+3px)] shrink-0 rounded-full border-2 border-cyan-400 bg-slate-900/40 backdrop-blur-sm"
                 aria-hidden
               />
               <p className="font-mono text-sm text-slate-300">
@@ -125,11 +125,11 @@ function Technology() {
           {quantCards.map(({ key, icon: Icon, iconColor, titleKey, descKey, impactKey }) => (
             <article
               key={key}
-              className="rounded-lg border border-slate-700 bg-slate-800/40 p-5 transition-colors hover:border-slate-600 hover:bg-slate-800/60"
+              className="rounded-lg border border-slate-700/30 bg-slate-900/40 p-5 backdrop-blur-md transition-colors hover:border-slate-700/50 hover:bg-slate-900/50"
             >
               <div className="mb-3 flex items-center gap-3">
                 <span
-                  className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-slate-700/50 ${iconColor}`}
+                  className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-slate-800/50 ${iconColor}`}
                 >
                   <Icon className="h-5 w-5" />
                 </span>
@@ -141,7 +141,7 @@ function Technology() {
                 {t(descKey)}
               </p>
               <div className="mt-4 border-t border-slate-700/50 pt-4">
-                <p className="text-xs font-semibold text-emerald-400">
+                <p className="text-xs font-semibold text-emerald-300">
                   {t(impactKey)}
                 </p>
               </div>
@@ -155,7 +155,7 @@ function Technology() {
         {/* Columna Izquierda: Motor de Ejecución Híbrido */}
         <div className="flex flex-col gap-4">
           <div className="flex items-center gap-3">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-slate-700/50 text-cyan-400">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-slate-800/50 text-cyan-400">
               <Globe className="h-5 w-5" />
             </span>
             <h2 className="font-mono text-lg font-medium text-slate-200">
@@ -165,8 +165,8 @@ function Technology() {
           <p className="text-sm leading-relaxed text-slate-400">
             {t('technology.hybridDesc')}
           </p>
-          <div className="mt-4 flex items-start gap-2 rounded-lg border border-slate-700/50 bg-slate-800/40 p-3">
-            <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" aria-hidden />
+          <div className="mt-4 flex items-start gap-2 rounded-lg border border-slate-700/30 bg-slate-900/40 p-3 backdrop-blur-md">
+            <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-amber-200" aria-hidden />
             <p className="text-xs font-medium text-slate-300">
               {t('technology.hybridFriction')}
             </p>
@@ -179,7 +179,7 @@ function Technology() {
             <Code className="h-4 w-4 text-slate-500" />
             {t('technology.codeTitle')}
           </div>
-          <div className="overflow-x-auto rounded-lg border border-slate-700 bg-black/80 px-4 py-4 font-mono text-sm">
+          <div className="overflow-x-auto rounded-lg border border-slate-700/30 bg-slate-950/80 px-4 py-4 font-mono text-sm backdrop-blur-sm">
             <pre className="text-slate-300">
               <code>
                 <span className="text-rose-400">def</span>{' '}

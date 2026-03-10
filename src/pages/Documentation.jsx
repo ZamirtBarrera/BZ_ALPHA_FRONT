@@ -20,13 +20,13 @@ import {
 
 const dataCategories = [
   { key: 'catTrend', icon: TrendingUp, iconColor: 'text-cyan-400' },
-  { key: 'catMomentum', icon: Zap, iconColor: 'text-amber-400' },
-  { key: 'catVol', icon: Wind, iconColor: 'text-rose-400' },
-  { key: 'catVolume', icon: BarChart2, iconColor: 'text-emerald-400' },
+  { key: 'catMomentum', icon: Zap, iconColor: 'text-amber-200' },
+  { key: 'catVol', icon: Wind, iconColor: 'text-rose-300' },
+  { key: 'catVolume', icon: BarChart2, iconColor: 'text-emerald-300' },
 ]
 
 const tierCards = [
-  { key: 'tier1', icon: Award, iconColor: 'text-amber-400' },
+  { key: 'tier1', icon: Award, iconColor: 'text-amber-200' },
   { key: 'tier2', icon: Shield, iconColor: 'text-slate-400' },
   { key: 'tier3', icon: Crosshair, iconColor: 'text-orange-400' },
 ]
@@ -68,10 +68,10 @@ function Documentation() {
           {dataCategories.map(({ key, icon: Icon, iconColor }) => (
             <div
               key={key}
-              className="flex items-start gap-3 rounded-lg border border-slate-800 bg-slate-800/40 p-4"
+              className="flex items-start gap-3 rounded-lg border border-slate-800/50 bg-slate-900/40 p-4 backdrop-blur-md"
             >
               <span
-                className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-slate-700/50 ${iconColor}`}
+                className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-slate-800/50 ${iconColor}`}
               >
                 <Icon className="h-5 w-5" />
               </span>
@@ -81,9 +81,9 @@ function Documentation() {
             </div>
           ))}
         </div>
-        <div className="border-l-4 border-rose-500 bg-rose-500/10 p-4">
+        <div className="border-l-4 border-rose-400/50 bg-rose-950/20 p-4 backdrop-blur-sm">
           <div className="mb-2 flex items-center gap-2">
-            <ShieldAlert className="h-5 w-5 text-rose-400" aria-hidden />
+            <ShieldAlert className="h-5 w-5 text-rose-300" aria-hidden />
             <span className="font-mono text-sm font-semibold text-rose-200">
               {t('documentation.adxGate')}
             </span>
@@ -108,10 +108,10 @@ function Documentation() {
           {tierCards.map(({ key, icon: Icon, iconColor }) => (
             <div
               key={key}
-              className="flex items-center gap-4 rounded-lg border border-slate-800 bg-slate-800/40 px-4 py-3"
+              className="flex items-center gap-4 rounded-lg border border-slate-800/50 bg-slate-900/40 px-4 py-3 backdrop-blur-md"
             >
               <span
-                className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-slate-700/50 ${iconColor}`}
+                className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-slate-800/50 ${iconColor}`}
               >
                 <Icon className="h-5 w-5" />
               </span>
@@ -121,8 +121,8 @@ function Documentation() {
             </div>
           ))}
         </div>
-        <div className="rounded-lg border border-emerald-500/30 bg-slate-800/50 p-4">
-          <h3 className="mb-2 font-mono text-sm font-semibold text-emerald-400">
+        <div className="rounded-lg border border-emerald-500/20 bg-slate-900/40 p-4 backdrop-blur-md">
+          <h3 className="mb-2 font-mono text-sm font-semibold text-emerald-300">
             {t('documentation.smartScale')}
           </h3>
           <p className="text-sm leading-relaxed text-slate-400">
@@ -145,7 +145,7 @@ function Documentation() {
           {archNodes.map(({ key, icon: Icon, iconColor }) => (
             <div
               key={key}
-              className="rounded-lg border border-slate-800 bg-slate-800/40 p-4 transition-colors hover:border-slate-700"
+              className="rounded-lg border border-slate-800/50 bg-slate-900/40 p-4 backdrop-blur-md transition-colors hover:border-slate-700/30"
             >
               <div className="mb-3 flex items-center gap-2">
                 <span
@@ -163,7 +163,7 @@ function Documentation() {
       </section>
 
       {/* Sección 4: Seguridad y Gestión de Crisis */}
-      <section className="border-t border-slate-800 pt-16">
+      <section className="border-t border-slate-800/50 pt-16">
         <div className="mb-6">
           <h2 className="mb-2 font-mono text-lg font-medium text-slate-200">
             {t('documentation.sec4Title')}
@@ -173,9 +173,9 @@ function Documentation() {
           </p>
         </div>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-          <div className="rounded-lg border border-slate-800 bg-slate-800/40 p-4 transition-colors hover:border-slate-700">
+          <div className="rounded-lg border border-slate-800/50 bg-slate-900/40 p-4 backdrop-blur-md transition-colors hover:border-slate-700/30">
             <div className="mb-3 flex items-center gap-2">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-slate-700/50 text-purple-400">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-slate-800/50 text-indigo-300">
                 <BrainCircuit className="h-5 w-5" />
               </span>
               <h3 className="font-mono text-sm font-semibold text-slate-200">
@@ -186,9 +186,9 @@ function Documentation() {
               {t('documentation.secHybridDesc')}
             </p>
           </div>
-          <div className="rounded-lg border border-slate-800 bg-slate-800/40 p-4 transition-colors hover:border-slate-700">
+          <div className="rounded-lg border border-slate-800/50 bg-slate-900/40 p-4 backdrop-blur-md transition-colors hover:border-slate-700/30">
             <div className="mb-3 flex items-center gap-2">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-slate-700/50 text-emerald-400">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-slate-800/50 text-emerald-300">
                 <Lock className="h-5 w-5" />
               </span>
               <h3 className="font-mono text-sm font-semibold text-slate-200">
@@ -199,9 +199,9 @@ function Documentation() {
               {t('documentation.secNonCustodialDesc')}
             </p>
           </div>
-          <div className="rounded-lg border border-rose-500/30 bg-rose-500/5 p-4 transition-colors hover:border-rose-500/50">
+          <div className="rounded-lg border border-rose-400/30 bg-rose-950/20 p-4 backdrop-blur-sm transition-colors hover:border-rose-400/50">
             <div className="mb-3 flex items-center gap-2">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-slate-700/50 text-rose-500">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-slate-800/50 text-rose-400">
                 <AlertOctagon className="h-5 w-5" />
               </span>
               <h3 className="font-mono text-sm font-semibold text-slate-200">

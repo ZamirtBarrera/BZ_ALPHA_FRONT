@@ -9,7 +9,7 @@ import {
   ResponsiveContainer,
   CartesianGrid,
 } from 'recharts'
-import { Activity, TrendingUp, Target, Percent, AlertCircle } from 'lucide-react'
+import { Activity, TrendingUp, Target, Percent, AlertCircle, Cpu, Zap, Shield } from 'lucide-react'
 import {
   dashboardData,
   eliteAssets,
@@ -50,14 +50,14 @@ function Dashboard() {
       key: 'roi',
       labelKey: 'dashboard.roiTotal',
       value: `+${dashboardData.roiTotal}%`,
-      color: 'text-emerald-400',
+      color: 'text-teal-300',
     },
     {
       key: 'profitFactor',
       labelKey: 'dashboard.profitFactor',
       value: dashboardData.profitFactor,
       sub: dashboardData.profitFactorLabel ? t('dashboard.bestClass') : null,
-      color: 'text-cyan-500',
+      color: 'text-teal-400',
     },
     {
       key: 'winRate',
@@ -70,7 +70,7 @@ function Dashboard() {
       labelKey: 'dashboard.maxDrawdown',
       value: `${dashboardData.drawdown}%`,
       color:
-        dashboardData.drawdown > 0 ? 'text-rose-500' : 'text-slate-400',
+        dashboardData.drawdown > 0 ? 'text-rose-400' : 'text-slate-400',
     },
   ]
 
@@ -83,24 +83,43 @@ function Dashboard() {
             <p className="font-mono text-xs uppercase tracking-wider text-slate-500">
               {t('dashboard.capitalTotal')}
             </p>
-            <span className="flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 font-mono text-sm text-emerald-400">
+            <span className="flex items-center gap-2 rounded-full border border-teal-500/20 bg-teal-950/30 px-3 py-1 font-mono text-sm text-teal-300">
               <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-teal-300/70" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-teal-400/90" />
               </span>
               {t('dashboard.live')}
             </span>
           </div>
-          <p className="font-mono text-4xl font-semibold tracking-tight text-emerald-400 sm:text-5xl lg:text-6xl">
+          <p className="font-mono text-4xl font-semibold tracking-tight text-teal-300 sm:text-5xl lg:text-6xl">
             $
             {dashboardData.capitalTotal.toLocaleString('en-US', {
               minimumFractionDigits: 2,
               maximumFractionDigits: 2,
             })}
           </p>
-          <p className="max-w-2xl text-sm leading-relaxed text-slate-400">
-            {t('dashboard.heroText')}
-          </p>
+          <div className="grid grid-cols-1 gap-8 mt-6 lg:grid-cols-2">
+            {/* Columna Izquierda: Pitch */}
+            <p className="text-slate-400 text-sm md:text-base leading-relaxed">
+              {t('dashboard.heroText')}
+            </p>
+
+            {/* Columna Derecha: Technical Specs */}
+            <div className="flex flex-col justify-center gap-3 lg:border-l lg:border-slate-800 lg:pl-8">
+              <div className="flex items-center gap-3 text-sm">
+                <Cpu className="w-4 h-4 text-teal-400/80" />
+                <span className="text-slate-300 font-medium">{t('dashboard.heroSpecs.spec1')}</span>
+              </div>
+              <div className="flex items-center gap-3 text-sm">
+                <Zap className="w-4 h-4 text-amber-200/80" />
+                <span className="text-slate-300 font-medium">{t('dashboard.heroSpecs.spec2')}</span>
+              </div>
+              <div className="flex items-center gap-3 text-sm">
+                <Shield className="w-4 h-4 text-rose-300/80" />
+                <span className="text-slate-300 font-medium">{t('dashboard.heroSpecs.spec3')}</span>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -112,10 +131,12 @@ function Dashboard() {
             return (
               <div
                 key={kpi.key}
-                className="rounded-lg border border-slate-800 bg-slate-900/50 p-4 transition-colors hover:border-slate-700"
+                className="rounded-lg border border-slate-800/50 bg-slate-900/40 p-4 backdrop-blur-md transition-colors hover:border-slate-700/30"
               >
-                <div className="mb-1 flex items-center gap-2 text-slate-500">
-                  <Icon className="h-4 w-4" />
+                <div className="mb-2 flex items-center gap-2.5 text-slate-500">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-800/50 text-teal-300/90">
+                    <Icon className="h-4 w-4" strokeWidth={1.5} />
+                  </span>
                   <span className="font-mono text-xs">
                     {t(kpi.labelKey)}
                   </span>
@@ -139,7 +160,7 @@ function Dashboard() {
         <h2 className="mb-3 font-mono text-xs uppercase tracking-widest text-slate-500">
           {t('dashboard.equityCurve')}
         </h2>
-        <div className="h-72 rounded-lg border border-slate-800 bg-slate-900/50 p-4">
+        <div className="h-72 rounded-lg border border-slate-800/50 bg-slate-900/40 p-4 backdrop-blur-md">
           <ResponsiveContainer width="100%" height="100%">
             <AreaChart
               data={equityData}
@@ -155,19 +176,24 @@ function Dashboard() {
                 >
                   <stop
                     offset="0%"
-                    stopColor="#34d399"
-                    stopOpacity={0.4}
+                    stopColor="#5eead4"
+                    stopOpacity={0.28}
+                  />
+                  <stop
+                    offset="50%"
+                    stopColor="#2dd4bf"
+                    stopOpacity={0.08}
                   />
                   <stop
                     offset="100%"
-                    stopColor="#34d399"
+                    stopColor="#2dd4bf"
                     stopOpacity={0}
                   />
                 </linearGradient>
               </defs>
               <CartesianGrid
                 strokeDasharray="3 3"
-                stroke="#334155"
+                stroke="rgba(30, 41, 59, 0.2)"
               />
               <XAxis
                 dataKey="day"
@@ -190,8 +216,8 @@ function Dashboard() {
               />
               <Tooltip
                 contentStyle={{
-                  backgroundColor: '#0f172a',
-                  border: '1px solid #334155',
+                  backgroundColor: 'rgba(15, 23, 42, 0.95)',
+                  border: '1px solid rgba(51, 65, 85, 0.3)',
                   borderRadius: '8px',
                   fontFamily: 'JetBrains Mono',
                 }}
@@ -207,8 +233,8 @@ function Dashboard() {
               <Area
                 type="monotone"
                 dataKey="equity"
-                stroke="#34d399"
-                strokeWidth={2}
+                stroke="#2dd4bf"
+                strokeWidth={1.8}
                 fill="url(#dashboardEquityGradient)"
               />
             </AreaChart>
@@ -224,11 +250,11 @@ function Dashboard() {
             <Activity className="h-4 w-4" />
             {t('dashboard.eliteSquad')}
           </h2>
-          <div className="flex-1 overflow-hidden rounded-lg border border-slate-800 bg-slate-900/50">
+          <div className="flex-1 overflow-hidden rounded-lg border border-slate-800/50 bg-slate-900/40 backdrop-blur-md">
             <div className="overflow-x-auto">
               <table className="w-full text-left">
                 <thead>
-                  <tr className="border-b border-slate-800 bg-slate-800/50">
+                  <tr className="border-b border-slate-800/50 bg-slate-900/40 backdrop-blur-md">
                     <th className="px-4 py-3 font-mono text-xs uppercase tracking-wider text-slate-500">
                       {t('dashboard.asset')}
                     </th>
@@ -244,12 +270,12 @@ function Dashboard() {
                   {eliteAssets.map((asset) => (
                     <tr
                       key={asset.symbol}
-                      className="border-b border-slate-800/50 transition-colors hover:bg-slate-800/30"
+                      className="border-b border-slate-800/50 transition-colors hover:bg-slate-900/30"
                     >
-                      <td className="px-4 py-3 font-mono font-medium text-cyan-500">
+                      <td className="px-4 py-3 font-mono font-medium text-teal-400/90">
                         {asset.symbol}
                       </td>
-                      <td className="px-4 py-3 font-mono font-semibold text-emerald-400">
+                      <td className="px-4 py-3 font-mono font-semibold text-teal-300">
                         +{asset.roi}%
                       </td>
                       <td className="hidden px-4 py-3 font-mono text-sm text-slate-400 sm:table-cell">
@@ -268,11 +294,11 @@ function Dashboard() {
           <h2 className="mb-3 font-mono text-xs uppercase tracking-widest text-slate-500">
             {t('dashboard.systemLog')}
           </h2>
-          <div className="flex flex-1 flex-col overflow-hidden rounded-lg border border-slate-800 bg-black font-mono text-sm text-slate-300">
-            <div className="flex items-center gap-2 border-b border-slate-800 bg-slate-900/80 px-4 py-2">
-              <span className="h-2 w-2 rounded-full bg-rose-500" />
-              <span className="h-2 w-2 rounded-full bg-amber-500" />
-              <span className="h-2 w-2 rounded-full bg-emerald-500" />
+          <div className="flex flex-1 flex-col overflow-hidden rounded-lg border border-slate-800/50 bg-slate-950 font-mono text-sm text-slate-300">
+            <div className="flex items-center gap-2 border-b border-slate-800/50 bg-slate-900/60 px-4 py-2 backdrop-blur-sm">
+              <span className="h-2 w-2 rounded-full bg-rose-400" />
+              <span className="h-2 w-2 rounded-full bg-amber-200" />
+              <span className="h-2 w-2 rounded-full bg-teal-300/80" />
               <span className="ml-2 text-xs text-slate-500">
                 {t('dashboard.botStatus')}
               </span>
@@ -286,7 +312,7 @@ function Dashboard() {
                 logMessages.map((m) => (
                   <p
                     key={m.id}
-                    className="py-0.5 text-emerald-400/90"
+                    className="py-0.5 text-teal-300/90"
                   >
                     <span className="text-slate-500">[SYS]</span> {m.text}
                   </p>

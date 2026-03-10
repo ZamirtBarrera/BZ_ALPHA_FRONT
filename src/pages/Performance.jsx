@@ -25,9 +25,9 @@ const leaderboardData = [
 ]
 
 function getTierColor(tier) {
-  if (tier.startsWith('1')) return 'text-amber-400'
-  if (tier.startsWith('2')) return 'text-slate-400'
-  if (tier.startsWith('3')) return 'text-orange-400'
+  if (tier.startsWith('1')) return 'text-amber-200'
+  if (tier.startsWith('2')) return 'text-slate-300'
+  if (tier.startsWith('3')) return 'text-orange-300'
   return 'text-slate-300'
 }
 
@@ -47,15 +47,15 @@ function Performance() {
       </header>
 
       {/* Sección 1: KPIs Globales */}
-      <section className="rounded-xl border border-emerald-500/30 bg-emerald-900/20 p-6">
-        <div className="mb-4 flex items-center gap-2 font-mono text-sm font-medium text-emerald-300">
+      <section className="rounded-xl border border-teal-500/20 bg-teal-950/30 p-6 backdrop-blur-sm">
+        <div className="mb-4 flex items-center gap-2 font-mono text-sm font-medium text-teal-300">
           <DollarSign className="h-5 w-5" aria-hidden />
           {t('portfolio.kpiTitle')}
         </div>
         <p className="mb-2 font-mono text-lg text-slate-300 sm:text-xl">
           {t('portfolio.kpiCapital')}
         </p>
-        <p className="font-mono text-3xl font-bold text-emerald-400 sm:text-4xl">
+        <p className="font-mono text-3xl font-bold text-teal-300 sm:text-4xl">
           {t('portfolio.kpiRoi')}
         </p>
       </section>
@@ -63,9 +63,9 @@ function Performance() {
       {/* Sección 2: Grid 2 columnas — Asimetría y Riesgo */}
       <section className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         {/* Columna Izquierda: Asimetría */}
-        <div className="rounded-xl border border-slate-800 bg-slate-800/40 p-6 transition-colors hover:border-slate-700">
+        <div className="rounded-xl border border-slate-800/50 bg-slate-900/40 p-6 backdrop-blur-md transition-colors hover:border-slate-700/30">
           <div className="mb-4 flex items-center gap-2">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-slate-700/50 text-cyan-400">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-slate-800/50 text-teal-300">
               <Target className="h-5 w-5" />
             </span>
             <h2 className="font-mono text-lg font-medium text-slate-200">
@@ -76,10 +76,10 @@ function Performance() {
             {t('portfolio.edgeDesc')}
           </p>
           <div className="flex flex-col gap-2">
-            <p className="font-mono text-sm font-semibold text-emerald-400">
+            <p className="font-mono text-sm font-semibold text-teal-300">
               {t('portfolio.edgeWin')}
             </p>
-            <p className="font-mono text-sm font-semibold text-rose-400">
+            <p className="font-mono text-sm font-semibold text-rose-300">
               {t('portfolio.edgeLoss')}
             </p>
             <p className="font-mono text-sm text-slate-400">
@@ -89,9 +89,9 @@ function Performance() {
         </div>
 
         {/* Columna Derecha: Riesgo */}
-        <div className="rounded-xl border border-slate-800 bg-slate-800/40 p-6 transition-colors hover:border-slate-700">
+        <div className="rounded-xl border border-slate-800/50 bg-slate-900/40 p-6 backdrop-blur-md transition-colors hover:border-slate-700/30">
           <div className="mb-4 flex items-center gap-2">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-slate-700/50 text-emerald-400">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-slate-800/50 text-teal-300">
               <ShieldCheck className="h-5 w-5" />
             </span>
             <h2 className="font-mono text-lg font-medium text-slate-200">
@@ -102,10 +102,10 @@ function Performance() {
             {t('portfolio.riskDesc')}
           </p>
           <div className="flex flex-col gap-2">
-            <p className="font-mono text-sm font-semibold text-amber-400">
-              {t('portfolio.riskDdAlpha')}
-            </p>
-            <p className="font-mono text-sm font-semibold text-rose-400">
+<p className="font-mono text-sm font-semibold text-amber-200">
+            {t('portfolio.riskDdAlpha')}
+          </p>
+          <p className="font-mono text-sm font-semibold text-rose-300">
               {t('portfolio.riskDdBh')}
             </p>
           </div>
@@ -115,14 +115,14 @@ function Performance() {
       {/* Sección 3: Leaderboard */}
       <section className="flex flex-col gap-4">
         <h2 className="flex items-center gap-2 font-mono text-lg font-medium text-slate-200">
-          <Trophy className="h-5 w-5 text-amber-400" />
+          <Trophy className="h-5 w-5 text-amber-200" />
           {t('portfolio.tableTitle')}
         </h2>
-        <div className="overflow-x-auto rounded-xl border border-slate-800 bg-slate-800/40">
-          <div className="max-h-[400px] overflow-y-auto rounded-lg border border-slate-800 custom-scrollbar">
+        <div className="overflow-x-auto rounded-xl border border-slate-800/50 bg-slate-900/40 backdrop-blur-md">
+          <div className="max-h-[400px] overflow-y-auto rounded-lg border border-slate-800/50 custom-scrollbar">
             <table className="w-full min-w-[480px] border-collapse text-left text-sm">
-              <thead className="sticky top-0 z-10 bg-slate-900 shadow-md">
-                <tr className="border-b border-slate-700 bg-slate-900">
+              <thead className="sticky top-0 z-10 bg-slate-950 shadow-md">
+                <tr className="border-b border-slate-700/50 bg-slate-950">
                   <th className="px-4 py-3 font-mono text-xs uppercase tracking-wider text-slate-400">
                     {t('portfolio.thAsset')}
                   </th>
@@ -141,15 +141,15 @@ function Performance() {
                 {leaderboardData.map((row) => (
                   <tr
                     key={row.asset}
-                    className="border-b border-slate-800/50 transition-colors hover:bg-slate-800/50"
+                    className="border-b border-slate-800/50 transition-colors hover:bg-slate-900/40"
                   >
-                    <td className="px-4 py-3 font-mono font-medium text-cyan-500">
+                    <td className="px-4 py-3 font-mono font-medium text-teal-400">
                       {row.asset}
                     </td>
-                    <td className="px-4 py-3 font-mono font-semibold text-emerald-400">
+                    <td className="px-4 py-3 font-mono font-semibold text-teal-300">
                       {row.roi}
                     </td>
-                    <td className="px-4 py-3 font-mono text-emerald-400">
+                    <td className="px-4 py-3 font-mono text-teal-300">
                       {row.pf}
                     </td>
                     <td className={`px-4 py-3 font-mono font-medium ${getTierColor(row.tier)}`}>

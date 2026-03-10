@@ -21,7 +21,12 @@ const resources = {
       },
       dashboard: {
         heroText:
-          'Trading sin emociones. Resultados respaldados por datos. BZ ALPHA es un ecosistema algorítmico de alta frecuencia que aprende de los mercados volátiles para capturar Alpha y proteger el capital 24/7.',
+          'La evolución del trading cuantitativo. BZ Alpha combina modelos predictivos de Machine Learning con una arquitectura de gestión de riesgo militar, superando sistemáticamente las estrategias tradicionales de \'Buy & Hold\' en cualquier condición de mercado.',
+        heroSpecs: {
+          spec1: 'Motor ML: Modelos XGBoost Predictivos',
+          spec2: 'Ejecución: Validación de Alta Frecuencia',
+          spec3: 'Riesgo: Circuit Breakers Dinámicos',
+        },
         live: 'LIVE',
         capitalTotal: 'Capital Total',
         roiTotal: 'ROI Total',
@@ -187,7 +192,12 @@ const resources = {
       },
       dashboard: {
         heroText:
-          'Emotionless trading. Data-driven results. BZ ALPHA is a high-frequency algorithmic ecosystem that learns from volatile markets to capture Alpha and protect capital 24/7.',
+          'The evolution of quantitative trading. BZ Alpha combines predictive Machine Learning models with military-grade risk management architecture, consistently outperforming traditional \'Buy & Hold\' strategies in any market condition.',
+        heroSpecs: {
+          spec1: 'ML Engine: Predictive XGBoost Models',
+          spec2: 'Execution: High-Frequency Validation',
+          spec3: 'Risk: Dynamic Circuit Breakers',
+        },
         live: 'LIVE',
         capitalTotal: 'Total Equity',
         roiTotal: 'Total ROI',
