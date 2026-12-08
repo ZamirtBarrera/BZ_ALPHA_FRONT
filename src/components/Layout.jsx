@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { NavLink, Outlet } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Menu, X, Globe, Hexagon } from 'lucide-react'
+import TerminalBot from './TerminalBot'
 
 const navLinks = [
   { to: '/', key: 'dashboard' },
@@ -118,6 +119,7 @@ function Layout() {
       <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
         <Outlet />
       </main>
+      <TerminalBot />
     </div>
   )
 }
